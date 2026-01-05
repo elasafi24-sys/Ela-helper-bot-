@@ -1,0 +1,139 @@
+import random
+study_tips  = [
+    "utulisez la technique pomodoro : 25 minutes Ã©tudes  et 5 minutes de pause cette technique vous aidera a maintenir votre notivation"
+     "amÃ©nagez un environnement d'Ã©tude organisÃ© un bureau ou un bibliothÃ©que publique et Ã©viter d'Ã©tudier sur le lit"
+     "Ã©tudier le leÃ§on le leÃ§on 3 fois : anvant le cours , pendant le cours et aprÃ©s le cours "
+     " regardez des vidÃ©o study with me sur youtube pour vous motiver Ã  Ã©tudier "
+     "achetez des livre de rÃ©vision pour la maison il vous aideront beaucoup pour les rÃ©visions"
+     "ne mÃ©morisez pas les informations seulement mais comprenez biens les informatins avant de la mÃ©moriser"
+     "suivez des mombreuses chaÃ®nes youtube car elle vous aider Ã  simplifier les informations "
+     "utilisez les surligneur pour souligner les mots importants"
+     "expliquer les informations Ã  un autre personne mÃªme absente comme vous Ãªtes un maÃ®tre "
+     "un sommeil sufisant de 7 Ã  9 heures est plus important qu'une heure supplÃ©mentaire d'Ã©tude"
+     ]
+     
+glowup_tips = [
+     "faites 5 minutes d'exercices simples par jour"
+     "exposer votre visage Ã  la vapeur pour ouvrir les pores "
+     "utilisez un masque Ã  la tomate pour le visage "
+     "prenez un douche qoutidiennement "
+     "lavez la zonne intime avec le leau seulement"
+     "apliquer du parfum deux fois par jour"
+     "buvez 6 Ã  8 verres d'eau par jour pour hydrater le corps"
+     "utilisez l'huile d'olive  comme hydratant naturel pour la peau"
+     "utilisez un netoyant adaptÃ© Ã  votre type de peau"
+     "apliquez un baume Ã  lÃ©vres quotidiennement "
+     "apliquez un masque au concombre pour le visage"
+     "faites un massage faciale quotidien pour raffermir la peau"
+     "utilisez l'huile d'olive et du sucre pour pour exfolier le corps"
+     "massez votre visage avec des glaÃ§ons"
+     "utilisez l'eau girofle comme tonique naturel"
+     "utilisez l'huile d'olive et du sucre et du citron pour exfolier les lÃ©vres  "
+     "utilisez l'huile d'olive et du sucre er du cafÃ© pour exfolier la peau"
+     "ne brossez pas les cheveux mouillÃ©s"
+     "Ã©vitez les Ã©crans avant de dormir et au rÃ©veil"
+     "Ã©viter de vous comparer aux autres"
+     "utilisez un cahier pour Ã©crire ce que vous pensez afin de rÃ©duire le stresse"
+     "apliquez un masque au riz sur les cheveux "
+     "apliquez un masque Ã  l'huile d'olive sur les cheveux 30 minutes avant le douche et massez le cuir chevelu"
+     ]
+recipes_tips =[
+     "recette d'oeufs aux lÃ©gumes : oeufs + tomates + oignon + poivron + huile d'olive"
+     "recette de salade healthy : laitue + concombre + tomate + carotte + huile d'olive + citron"
+     "recette de smothie : banane + miel + avoine + glace"
+     "recette de flocons d'avoine au lait : avoine + lait + miel + banane + noix "
+     ]
+free_time_tips = [
+     "pratiquez un sport"
+     "prenez un long bain chaud"
+     "lisez des films"
+     "regardez un documentaire"
+     "jouez avec des amis"
+     "tÃ©lÃ©chargez des jeux sur votre tÃ©lÃ©phone et jouez pour vous samusez"
+     ]
+     
+keywords_to_category = {
+    # Ø§Ù„Ø¯Ø±Ø§Ø³Ø©
+    "Ã©tude": study_tips,
+    "Ã©tudier": study_tips,
+    "devoirs": study_tips, 
+    "examen": study_tips,
+    "rÃ©vision": study_tips,
+    "Ã©cole": study_tips,
+    "conseils Ã©tude": study_tips,
+    
+    # Ø§Ù„Ø¹Ù†Ø§ÙŠØ©
+    "beautÃ©": glowup_tips,
+    "soins": glowup_tips,
+    "peau": glowup_tips,
+    "cheveux": glowup_tips,
+    "conseils beautÃ©": glowup_tips,
+    "glowup": glowup_tips,
+    
+
+    # ÙˆÙ‚Øª Ø§Ù„ÙØ±Ø§Øº
+    "loisirs": free_time_tips,
+    "temps libre": free_time_tips,
+    "divertissement": free_time_tips,
+    "activitÃ©s": free_time_tips,
+    
+    # ÙˆØµÙØ§Øª
+    "recette": recipes_tips,
+    "nourriture": recipes_tips,
+    "manger": recipes_tips,
+    "cuisine": recipes_tips,
+    "repas": recipes_tips,
+    
+    # ØªØ­ÙŠØ§Øª
+    "bonjour": ["Bonjour ! Comment puis-je vous aider aujourd'hui ?"],
+    "salut": ["Salut ! Je suis le bot d'aide intelligent"],
+    "hello": ["Hello ! Je suis le bot d'aide intelligent"],
+    
+    # Ø§Ø³Ù…
+    "nom": ["Ravi de vous rencontrer ! Je serai heureux de vous aider"],
+    
+    # Ø´ÙƒØ±
+    "merci": ["De rien ! Je suis toujours lÃ  pour vous aider", "Avec plaisir ! Continuez vos progrÃ¨s"],
+    "thanks": ["De rien ! Je suis toujours lÃ  pour vous aider"]
+}
+def find_category(user_input):
+    words = user_input.lower().split()
+    for word in words:
+        if word in keywords_to_category:
+            return keywords_to_category[word]
+    return None
+
+def get_tip(category):
+    if category:
+        return random.choice(category)
+    return None
+def run_chatbot():
+    print("Chat bot: Bonjour ! je suis votre bot d'aide ðŸŽŠ")
+    
+    while True:
+        try:
+            user_message = input("\nVous: ").strip()
+            
+            if user_message.lower() in ['au revoir', 'bye', 'exit', 'quitter']:
+                print("Chat bot: Au revoir ! ðŸ‘‹")
+                break
+            
+            category = find_category(user_message)
+            
+            if category:
+                tip = get_tip(category)
+                if tip:
+                    print(f"Chat bot: {tip}")
+                else:
+                    print("Chat bot: DÃ©solÃ©, je n'ai pas de conseils dans cette catÃ©gorie pour le moment ðŸ˜")
+            else:
+                print("Chat bot: Vous pouvez dire: Ã©tude, soins, recettes, temps libre ðŸ’¡")
+                
+        except EOFError:
+            print("\nChat bot: Au revoir ! ðŸ‘‹")
+            break
+        except KeyboardInterrupt:
+            print("\nChat bot: Au revoir ! ðŸ‘‹") 
+            break
+run_chatbot()
+       
